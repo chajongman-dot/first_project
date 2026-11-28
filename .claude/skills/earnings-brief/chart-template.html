@@ -1,0 +1,441 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ss{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ss h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.ss h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.ss p{margin:0}
+.ss-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5;max-width:65ch}
+.ss-lede{font-size:var(--cds-font-size-body);line-height:1.6;max-width:65ch;margin-top:var(--cds-gap-sm)}
+.ss-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.ss-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.ss-forecast{border-style:dashed}
+.ss-k{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ss-v{font-family:var(--font-anthropic-serif);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.ss-v small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:.2em}
+.ss-chg{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.ss-chg b{font-weight:var(--cds-font-weight-medium)}
+.ss-up{color:var(--color-ok)}
+.ss-down{color:var(--color-bad)}
+.ss-sec{display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.ss-chart{position:relative;min-height:240px;width:100%}
+.ss-chart.ss-short{min-height:150px}
+.ss-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-xs)}
+.ss-legend span{display:inline-flex;align-items:center;gap:6px}
+.ss-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.ss-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md)}
+.ss-panel{display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.ss-panel h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ss-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--cds-text-secondary);padding:6px 8px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.ss-tip-h{font-weight:var(--cds-font-weight-medium);color:var(--color-fg);margin-bottom:2px}
+.ss-tip-l{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.ss-tip-l i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ss-tip-l b{font-weight:var(--cds-font-weight-medium);color:var(--color-fg);margin-left:12px}
+.ss-scroll{overflow-x:auto}
+.ss-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ss-table th,.ss-table td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.ss-table th:first-child,.ss-table td:first-child{text-align:left}
+.ss-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ss-warn{color:var(--color-warn)}
+.ss-notes{display:flex;flex-direction:column;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.ss-notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;max-width:70ch}
+.ss-notes a{color:var(--color-fg)}
+@media print{.ss-tip{display:none}}
+</style>
+
+<div class="ss">
+  <header>
+    <h1 id="ss-title">삼성전자 분기 실적 추이</h1>
+    <p class="ss-lede" data-draw="lede">—</p>
+    <p class="ss-sub" style="margin-top:var(--cds-gap-sm)">2024년 4분기부터 2026년 3분기까지 8개 분기 실적과 다음 분기 전망입니다. 단위는 조원입니다. 수집한 값을 독립 검증 단계에서 원문과 대조했고, 확인하지 못한 부분은 아래에 적었습니다. 전망은 실적이 아니라 시장 컨센서스이며, 투자 판단이 아니라 실적 정리입니다.</p>
+  </header>
+
+  <section class="ss-sec" id="ss-headline">
+    <h2>2026년 3분기 한눈에</h2>
+    <div class="ss-cards">
+      <div class="ss-card">
+        <div class="ss-k">영업이익</div>
+        <div class="ss-v"><span data-draw="kpi" data-source="samsung_q" data-field="op_profit" data-where="quarter=2026Q3" data-fmt="n">—</span><small>조원</small></div>
+        <div class="ss-chg">전분기 대비 <b data-draw="kpi" data-source="trend" data-field="qoq_op" data-where="quarter=2026Q3" data-fmt="s">—</b>%</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-k">매출</div>
+        <div class="ss-v"><span data-draw="kpi" data-source="samsung_q" data-field="revenue" data-where="quarter=2026Q3" data-fmt="n">—</span><small>조원</small></div>
+        <div class="ss-chg">전분기 대비 <b data-draw="kpi" data-source="trend" data-field="qoq_rev" data-where="quarter=2026Q3" data-fmt="s">—</b>%</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-k">영업이익률</div>
+        <div class="ss-v"><span data-draw="kpi" data-source="trend" data-field="margin" data-where="quarter=2026Q3" data-fmt="n">—</span><small>%</small></div>
+        <div class="ss-chg">전분기 대비 <b data-draw="kpi" data-source="trend" data-field="margin_chg" data-where="quarter=2026Q3" data-fmt="s">—</b>%p</div>
+      </div>
+      <div class="ss-card ss-forecast">
+        <div class="ss-k">2026년 4분기 영업이익 (전망)</div>
+        <div class="ss-v"><span data-draw="kpi" data-source="samsung_q" data-field="op_profit" data-where="quarter=2026Q4" data-fmt="n">—</span><small>조원</small></div>
+        <div class="ss-chg">컨센서스 · 3분기 대비 <b data-draw="kpi" data-source="trend" data-field="qoq_op" data-where="quarter=2026Q4" data-fmt="s">—</b>%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-sec" id="ss-profit">
+    <h2>매출과 영업이익</h2>
+    <p class="ss-sub">같은 세로 눈금(조원)에 두 값을 나란히 놓았습니다. 옅게 보이는 2024Q4는 한 곳에서만 확인한 값이고, 빗금 막대(26Q4E)는 시장 전망입니다. 4분기는 매출 컨센서스를 찾지 못해 영업이익만 표시했습니다.</p>
+    <div class="ss-chart" data-draw="chart-profit" data-source="samsung_q">—</div>
+  </section>
+
+  <section class="ss-sec" id="ss-margin">
+    <h2>영업이익률</h2>
+    <p class="ss-sub">영업이익을 매출로 나눈 값입니다. 속이 빈 점은 한 곳에서만 확인한 분기입니다. 전망 분기는 매출 전망이 없어 영업이익률을 그리지 않았습니다.</p>
+    <div class="ss-chart" data-draw="chart-margin" data-source="trend samsung_q">—</div>
+  </section>
+
+  <section class="ss-sec" id="ss-seg">
+    <h2>부문별 영업이익</h2>
+    <p class="ss-sub">패널마다 세로 눈금이 다릅니다. 같은 눈금에 올리면 DS에 가려 다른 부문의 흐름이 보이지 않기 때문입니다. 크기 비교는 아래 표의 숫자로 하세요. 부문별 전망은 찾지 못해 실적만 그렸습니다.</p>
+    <div class="ss-panels">
+      <div class="ss-panel"><h3>DS (반도체)</h3><div class="ss-chart ss-short" data-draw="chart-seg" data-source="samsung_q" data-field="ds" data-ci="2" data-name="DS (반도체)">—</div></div>
+      <div class="ss-panel"><h3>DX (모바일·가전)</h3><div class="ss-chart ss-short" data-draw="chart-seg" data-source="samsung_q" data-field="dx" data-ci="3" data-name="DX (모바일·가전)">—</div></div>
+      <div class="ss-panel"><h3>디스플레이</h3><div class="ss-chart ss-short" data-draw="chart-seg" data-source="samsung_q" data-field="display" data-ci="4" data-name="디스플레이">—</div></div>
+      <div class="ss-panel"><h3>하만·기타</h3><div class="ss-chart ss-short" data-draw="chart-seg" data-source="samsung_q" data-field="harman_other" data-ci="5" data-name="하만·기타">—</div></div>
+    </div>
+  </section>
+
+  <section class="ss-sec" id="ss-table">
+    <h2>분기별 숫자</h2>
+    <p class="ss-sub">단위는 조원이고, 영업이익률만 %입니다. 2026Q4 줄은 전망이며 값이 없는 칸은 —로 두었습니다.</p>
+    <div class="ss-scroll">
+      <table class="ss-table" data-source="samsung_q" data-row-key="quarter">
+        <thead>
+          <tr>
+            <th data-field="quarter">분기</th>
+            <th data-field="revenue">매출</th>
+            <th data-field="op_profit">영업이익</th>
+            <th data-source="trend" data-field="margin">영업이익률</th>
+            <th data-field="ds">DS</th>
+            <th data-field="dx">DX</th>
+            <th data-field="display">디스플레이</th>
+            <th data-field="harman_other">하만·기타</th>
+            <th data-field="status">검증 상태</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ss-notes" id="ss-notes">
+    <h2>읽기 전에 알아 둘 것</h2>
+    <ul>
+      <li>DX는 MX·네트워크와 VD·DA 영업이익의 합입니다. 2025Q4 이후는 회사가 발표한 DX 합계와 일치함을 확인했습니다.</li>
+      <li>하만·기타는 전사 영업이익에서 DS, DX, 디스플레이를 뺀 계산값입니다. 하만 수치는 분기별로 언론 보도 한 곳씩만 확인했고 회사 공시 값이 아닙니다.</li>
+      <li>2024Q4는 삼성 영문 뉴스룸 지역 미러 한 곳에서만 확인했습니다.</li>
+      <li>2026Q4 전망은 언론 기사 2건(EBN, JKN)이 인용한 컨센서스이고 FnGuide 원자료가 아닙니다. 4분기 매출 컨센서스와 부문별 전망은 찾지 못했습니다.</li>
+      <li>삼성 한국어 뉴스룸 원문과 DART 공시는 대부분 열지 못했습니다. 일부 분기는 삼성반도체 뉴스룸 사본과 언론 기사로 대조했습니다.</li>
+      <li>DX 합계 매출이 하위 부문 합보다 0.2~0.5조원 크게 나오는 이유는 확인하지 못했습니다.</li>
+    </ul>
+    <p>원문 예: <a href="https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results" target="_blank" rel="noopener">2026년 3분기 발표</a> · <a href="https://news.samsung.com/nl/samsung-electronics-announces-first-quarter-2026-results" target="_blank" rel="noopener">2026년 1분기 발표</a> · <a href="https://news.samsungsemiconductor.com/global/samsung-electronics-announces-second-quarter-2026-results/" target="_blank" rel="noopener">2026년 2분기 발표</a></p>
+    <p>자료 기준일 2026-11-29</p>
+  </section>
+</div>
+
+<script>
+dash.calc('trend', {
+  title: '분기별 파생값',
+  description: '영업이익률(영업이익÷매출), 전분기 대비 증감, 영업이익 중 DS 비중을 분기별 원자료에서 계산. 값이 없으면 비워 둠',
+  inputs: ['samsung_q'],
+  fn: (samsungQ) => samsungQ.map((r, i, a) => {
+    const p = a[i - 1];
+    const hasR = r.revenue != null;
+    const hasP = p && p.revenue != null;
+    const m = hasR ? r.op_profit / r.revenue * 100 : null;
+    const pm = hasP ? p.op_profit / p.revenue * 100 : null;
+    return {
+      quarter: r.quarter,
+      margin: m === null ? null : +m.toFixed(1),
+      margin_chg: m !== null && pm !== null ? +(m - pm).toFixed(1) : null,
+      qoq_rev: hasR && hasP ? +((r.revenue / p.revenue - 1) * 100).toFixed(1) : null,
+      qoq_op: p ? +((r.op_profit / p.op_profit - 1) * 100).toFixed(1) : null,
+      ds_share: r.ds != null ? +(r.ds / r.op_profit * 100).toFixed(1) : null
+    };
+  })
+});
+</script>
+
+<script>
+(function () {
+  const n1 = d3.format(',.1f');
+  const col = (i) => dash.colors[i % dash.colors.length];
+  const q2 = (q) => String(q).slice(2);
+  const sgn = (v) => (v > 0 ? '+' : '') + v.toFixed(1);
+  const isF = (r) => r.forecast === true;
+  const fm = (v) => (v === null || v === undefined ? '—' : n1(v));
+
+  function state(el, ...gs) {
+    el.classList.toggle('dash-skeleton', gs.some((g) => g.status === 'loading'));
+    if (gs.every((g) => g.status === 'ok')) return true;
+    el.textContent = gs.some((g) => g.status === 'error') ? '이 부분을 불러오지 못했습니다.' : '—';
+    return false;
+  }
+
+  function legend(el, series) {
+    const d = document.createElement('div');
+    d.className = 'ss-legend';
+    series.forEach((s) => {
+      const span = document.createElement('span');
+      const sw = document.createElement('i');
+      if (s.hatch) {
+        sw.style.background = 'repeating-linear-gradient(45deg,' + s.color + ' 0 2px,transparent 2px 5px)';
+        sw.style.border = '1px dashed ' + s.color;
+      } else {
+        sw.style.background = s.color;
+      }
+      span.append(sw, s.name);
+      d.appendChild(span);
+    });
+    el.appendChild(d);
+  }
+
+  function makeTip(el) {
+    const t = document.createElement('div');
+    t.className = 'ss-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    return t;
+  }
+  function showTip(t, el, title, lines, x, y) {
+    t.replaceChildren();
+    const h = document.createElement('div');
+    h.className = 'ss-tip-h';
+    h.textContent = title;
+    t.appendChild(h);
+    lines.forEach((l) => {
+      const d = document.createElement('div');
+      d.className = 'ss-tip-l';
+      const a = document.createElement('span');
+      if (l.color) {
+        const s = document.createElement('i');
+        s.style.background = l.color;
+        a.appendChild(s);
+        a.append(' ');
+      }
+      a.append(l.name);
+      const b = document.createElement('b');
+      b.textContent = l.value;
+      d.append(a, b);
+      t.appendChild(d);
+    });
+    t.hidden = false;
+    const w = t.offsetWidth, hh = t.offsetHeight, W = el.clientWidth;
+    t.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + 'px';
+    t.style.top = Math.max(0, y - hh - 8) + 'px';
+  }
+
+  function styleAxis(g) {
+    g.select('.domain').remove();
+    g.selectAll('line').style('stroke', 'var(--cds-chart-grid)');
+    g.selectAll('text').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+  }
+
+  // 헤드라인 숫자
+  dash.draw('kpi', (el) => {
+    const g = dash.data(el.dataset.source);
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    if (g.status !== 'ok') { el.textContent = '—'; return; }
+    const [k, v] = el.dataset.where.split('=');
+    const row = g.data.find((r) => String(r[k]) === v);
+    const val = row ? row[el.dataset.field] : null;
+    if (val === null || val === undefined) { el.textContent = '—'; return; }
+    el.textContent = el.dataset.fmt === 's' ? sgn(val) : n1(val);
+    el.classList.toggle('ss-up', el.dataset.fmt === 's' && val > 0);
+    el.classList.toggle('ss-down', el.dataset.fmt === 's' && val < 0);
+  });
+
+  // 제목 아래 문장
+  dash.draw('lede', (el) => {
+    const a = dash.data('samsung_q'), t = dash.data('trend');
+    if (!state(el, a, t)) return;
+    const actual = a.data.filter((r) => !isF(r));
+    const fc = a.data.find(isF);
+    const first = actual[0], last = actual[actual.length - 1];
+    const ti = a.data.indexOf(last);
+    const mk = (id, field, q, text) => {
+      const s = document.createElement('b');
+      s.dataset.source = id; s.dataset.field = field; s.dataset.where = 'quarter=' + q;
+      s.textContent = text;
+      return s;
+    };
+    const up = last.op_profit >= first.op_profit;
+    const parts = [
+      '영업이익은 ' + first.quarter + ' ', mk('samsung_q', 'op_profit', first.quarter, n1(first.op_profit)),
+      '조원에서 ' + last.quarter + ' ', mk('samsung_q', 'op_profit', last.quarter, n1(last.op_profit)),
+      '조원으로 ' + (up ? '늘었고' : '줄었고') + ', ' + last.quarter + ' 영업이익의 ',
+      mk('trend', 'ds_share', last.quarter, n1(t.data[ti].ds_share)),
+      '%가 DS(반도체) 부문에서 나왔습니다.'
+    ];
+    if (fc) {
+      const fi = a.data.indexOf(fc);
+      parts.push(
+        ' 다음 분기 ' + fc.quarter + ' 영업이익은 컨센서스 ', mk('samsung_q', 'op_profit', fc.quarter, n1(fc.op_profit)),
+        '조원(' + last.quarter + ' 대비 ', mk('trend', 'qoq_op', fc.quarter, sgn(t.data[fi].qoq_op)),
+        '%)으로 전망됩니다. 실적이 아니라 시장 전망입니다.'
+      );
+    }
+    el.replaceChildren(...parts);
+  });
+
+  // 매출·영업이익 막대 (전망은 빗금)
+  dash.draw('chart-profit', (el) => {
+    const a = dash.data('samsung_q');
+    if (!state(el, a)) return;
+    const rows = a.data;
+    const W = Math.max(el.clientWidth, 260), H = 280, m = { t: 22, r: 8, b: 26, l: 40 };
+    const series = [
+      { key: 'revenue', name: '매출', color: col(0) },
+      { key: 'op_profit', name: '영업이익', color: col(1) }
+    ];
+    const hasF = rows.some(isF);
+    el.replaceChildren();
+    legend(el, hasF ? series.concat([{ key: 'f', name: '영업이익 전망(컨센서스)', color: col(1), hatch: true }]) : series);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows[0].quarter + '부터 ' + rows[rows.length - 1].quarter + '까지 분기별 매출과 영업이익 막대그래프, 마지막 분기는 전망').style('display', 'block');
+    const defs = svg.append('defs');
+    const pat = defs.append('pattern').attr('id', 'ss-hatch').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+    pat.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--color-bg)');
+    pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).style('stroke', col(1)).attr('stroke-width', 2.5);
+    const x0 = d3.scaleBand().domain(rows.map((r) => r.quarter)).range([m.l, W - m.r]).paddingInner(0.2).paddingOuter(0.1);
+    const x1 = d3.scaleBand().domain(series.map((s) => s.key)).range([0, x0.bandwidth()]).padding(0.1);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.revenue || 0, r.op_profit || 0))]).nice().range([H - m.b - 20, m.t]);
+    const gy = svg.append('g').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(d3.format(',d')));
+    styleAxis(gy);
+    svg.append('text').attr('x', m.l).attr('y', 12).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('조원');
+    const base = y(0);
+    const lab = (cx, v, bold) => svg.append('text').attr('x', cx).attr('y', y(v) - 5).attr('text-anchor', 'middle')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(n1(v) + (bold || ''));
+    rows.forEach((r) => {
+      if (isF(r)) {
+        const bx = x0(r.quarter) + (x0.bandwidth() - x1.bandwidth()) / 2;
+        svg.append('rect').attr('x', bx).attr('y', y(r.op_profit)).attr('width', x1.bandwidth()).attr('height', base - y(r.op_profit)).attr('rx', 3)
+          .style('fill', 'url(#ss-hatch)').style('stroke', col(1)).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+        lab(bx + x1.bandwidth() / 2, r.op_profit);
+      } else {
+        series.forEach((s) => {
+          const v = r[s.key];
+          if (v === null || v === undefined) return;
+          svg.append('rect').attr('x', x0(r.quarter) + x1(s.key)).attr('y', y(v)).attr('width', x1.bandwidth()).attr('height', base - y(v))
+            .attr('rx', 3).style('fill', s.color).style('opacity', r.status === '확인됨' ? 1 : 0.5);
+        });
+      }
+      svg.append('text').attr('x', x0(r.quarter) + x0.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle')
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(q2(r.quarter) + (isF(r) ? 'E' : ''));
+    });
+    const actual = rows.filter((r) => !isF(r));
+    const last = actual[actual.length - 1];
+    series.forEach((s) => lab(x0(last.quarter) + x1(s.key) + x1.bandwidth() / 2, last[s.key]));
+    const tip = makeTip(el);
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', base).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+    rows.forEach((r) => {
+      svg.append('rect').attr('x', x0(r.quarter) - x0.step() * 0.05).attr('width', x0.step()).attr('y', 0).attr('height', H)
+        .style('fill', 'transparent').style('cursor', 'default')
+        .on('pointermove pointerdown', () => {
+          const cx = x0(r.quarter) + x0.bandwidth() / 2;
+          guide.attr('x1', cx).attr('x2', cx).style('opacity', 0.5);
+          const lines = isF(r)
+            ? [{ name: '영업이익 전망', value: n1(r.op_profit) + '조원', color: col(1) }, { name: '기준', value: r.forecast_note || '컨센서스' }]
+            : [{ name: '매출', value: n1(r.revenue) + '조원', color: series[0].color }, { name: '영업이익', value: n1(r.op_profit) + '조원', color: series[1].color }, { name: '검증', value: r.status }];
+          showTip(tip, el, r.quarter + (isF(r) ? ' (전망)' : ''), lines, cx, y(Math.max(r.revenue || 0, r.op_profit)) + 40);
+        })
+        .on('pointerleave', () => { tip.hidden = true; guide.style('opacity', 0); });
+    });
+  });
+
+  // 영업이익률 선 (전망 분기는 제외)
+  dash.draw('chart-margin', (el) => {
+    const t = dash.data('trend'), a = dash.data('samsung_q');
+    if (!state(el, t, a)) return;
+    const status = (q) => { const r = a.data.find((x) => x.quarter === q); return r ? r.status : '—'; };
+    const rows = t.data.filter((r) => r.margin !== null && r.margin !== undefined);
+    const W = Math.max(el.clientWidth, 260), H = 230, m = { t: 22, r: 58, b: 26, l: 40 };
+    const color = col(1);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows[0].quarter + '부터 ' + rows[rows.length - 1].quarter + '까지 분기별 영업이익률 선그래프').style('display', 'block');
+    const x = d3.scalePoint().domain(rows.map((r) => r.quarter)).range([m.l + 8, W - m.r]);
+    const y = d3.scaleLinear().domain([0, Math.max(60, d3.max(rows, (r) => r.margin))]).nice().range([H - m.b, m.t]);
+    const gy = svg.append('g').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((d) => d + '%'));
+    styleAxis(gy);
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', color).attr('stroke-width', 2)
+      .attr('d', d3.line().x((r) => x(r.quarter)).y((r) => y(r.margin)));
+    const tip = makeTip(el);
+    rows.forEach((r) => {
+      const ok = status(r.quarter) === '확인됨';
+      svg.append('circle').attr('cx', x(r.quarter)).attr('cy', y(r.margin)).attr('r', 4.5)
+        .style('fill', ok ? color : 'var(--color-bg)').style('stroke', ok ? 'var(--color-bg)' : color).attr('stroke-width', 2);
+      svg.append('text').attr('x', x(r.quarter)).attr('y', H - 8).attr('text-anchor', 'middle')
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(q2(r.quarter));
+      svg.append('circle').attr('cx', x(r.quarter)).attr('cy', y(r.margin)).attr('r', 16).style('fill', 'transparent')
+        .on('pointermove pointerdown', () => {
+          showTip(tip, el, r.quarter, [
+            { name: '영업이익률', value: n1(r.margin) + '%', color },
+            { name: '검증', value: status(r.quarter) }
+          ], x(r.quarter), y(r.margin) - 4);
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    const last = rows[rows.length - 1];
+    svg.append('text').attr('x', x(last.quarter) + 8).attr('y', y(last.margin) + 4)
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(n1(last.margin) + '%');
+  });
+
+  // 부문별 작은 막대 (패널마다 눈금이 다름, 전망 분기 제외)
+  dash.draw('chart-seg', (el) => {
+    const a = dash.data('samsung_q');
+    if (!state(el, a)) return;
+    const f = el.dataset.field, color = col(+el.dataset.ci), name = el.dataset.name;
+    const rows = a.data.filter((r) => !isF(r) && r[f] !== null && r[f] !== undefined);
+    const W = Math.max(el.clientWidth, 150), H = 150, m = { t: 20, r: 6, b: 22, l: 6 };
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', name + ' 분기별 영업이익 막대그래프').style('display', 'block');
+    const lo = Math.min(0, d3.min(rows, (r) => r[f])), hi = Math.max(0.5, d3.max(rows, (r) => r[f]));
+    const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+    const x = d3.scaleBand().domain(rows.map((r) => r.quarter)).range([m.l, W - m.r]).padding(0.2);
+    const z = y(0);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', z).attr('y2', z).style('stroke', 'var(--cds-chart-axis)');
+    const tip = makeTip(el);
+    rows.forEach((r) => {
+      const v = r[f], top = Math.min(y(v), z), h = Math.max(1, Math.abs(y(v) - z));
+      svg.append('rect').attr('x', x(r.quarter)).attr('y', top).attr('width', x.bandwidth()).attr('height', h).attr('rx', 2)
+        .style('fill', color).style('opacity', r.status === '확인됨' ? 1 : 0.5);
+      svg.append('rect').attr('x', x(r.quarter) - 2).attr('width', x.bandwidth() + 4).attr('y', 0).attr('height', H).style('fill', 'transparent')
+        .on('pointermove pointerdown', () => {
+          showTip(tip, el, r.quarter, [{ name: name, value: n1(v) + '조원', color }], x(r.quarter) + x.bandwidth() / 2, top);
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    const last = rows[rows.length - 1];
+    svg.append('text').attr('x', W - m.r).attr('y', Math.min(y(last[f]), z) - 5).attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(n1(last[f]));
+    svg.append('text').attr('x', m.l).attr('y', H - 6).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(q2(rows[0].quarter));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(q2(last.quarter));
+  });
+
+  // 표
+  dash.draw('rows', (tbody) => {
+    const a = dash.data('samsung_q'), t = dash.data('trend');
+    if (a.status !== 'ok' || t.status !== 'ok') { tbody.replaceChildren(); return; }
+    const frag = a.data.map((r, i) => {
+      const tr = document.createElement('tr');
+      const cells = [r.quarter, fm(r.revenue), fm(r.op_profit), fm(t.data[i].margin), fm(r.ds), fm(r.dx), fm(r.display), fm(r.harman_other), r.status];
+      cells.forEach((c, j) => {
+        const td = document.createElement('td');
+        td.textContent = c;
+        if (j === 8 && r.status !== '확인됨') td.className = 'ss-warn';
+        tr.appendChild(td);
+      });
+      return tr;
+    });
+    tbody.replaceChildren(...frag);
+  });
+})();
+</script>
