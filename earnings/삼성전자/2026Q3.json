@@ -1,0 +1,35 @@
+{
+  "회사": "삼성전자",
+  "분기": "2026Q3",
+  "발표일": "2026-10-29",
+  "잠정또는확정": "미확인",
+  "검증한계": "news.samsung.com/kr 원문과 DART 공시는 열지 못함",
+  "수치": [
+    { "항목": "연결 매출", "값": "195.3조원", "전분기대비": "+23.8조원 (+14%)", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "연결 영업이익", "값": "107.4조원", "전분기대비": "+17.9조원 (+20%)", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "연결 매출 (억원 표기)", "값": "195조 2,532억원", "출처": "https://news.bizwatch.co.kr/article/industry/2026/10/29/0011/", "상태": "단일 출처" },
+    { "항목": "연결 영업이익 (억원 표기)", "값": "107조 4,405억원", "출처": "https://news.bizwatch.co.kr/article/industry/2026/10/29/0011/", "상태": "단일 출처" },
+    { "항목": "DS 매출", "값": "147.1조원", "전분기대비": "+15%", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "DS 영업이익", "값": "106.5조원", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "DX 매출", "값": "52.1조원", "전분기대비": "+8%", "출처": "https://news.samsungsemiconductor.com/kr/삼성전자-2026년-3분기-실적-발표", "상태": "단일 출처", "비고": "영문 뉴스룸 부문 내역 합계 51.6조원과 0.5조원 차이, 원인 미확인" },
+    { "항목": "DX 영업이익", "값": "-0.8조원", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "디스플레이 매출", "값": "8.0조원", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "디스플레이 영업이익", "값": "1.1조원", "출처": "https://news.samsung.com/nl/samsung-electronics-announces-third-quarter-2026-results", "상태": "확인됨" },
+    { "항목": "하만 매출", "값": "4.3조원", "출처": "https://news.samsungsemiconductor.com/kr/삼성전자-2026년-3분기-실적-발표", "상태": "단일 출처" },
+    { "항목": "하만 영업이익", "값": "0.6조원", "출처": "https://news.samsungsemiconductor.com/kr/삼성전자-2026년-3분기-실적-발표", "상태": "단일 출처", "비고": "비즈워치는 일회성 관세 환급 이익 포함이라고 기재" }
+  ],
+  "재계산": [
+    { "항목": "전사 영업이익률", "결과": "55.0%" },
+    { "항목": "DS 영업이익률", "결과": "72.4%" },
+    { "항목": "DX 영업이익률", "결과": "-1.5%" },
+    { "항목": "부문 영업이익 합 vs 전사", "결과": "107.4조원, 일치" },
+    { "항목": "부문 매출 합 vs 전사", "결과": "211.5조원 vs 195.3조원, 16.2조원 차이, 원인 미확인" }
+  ],
+  "전망_2026Q4": {
+    "영업이익컨센서스": { "값": "129조 3,358억원", "3개월전": "122조 9,466억원 (+5.2%)", "기사입력일": "2026-11-19", "출처": ["https://www.ebn.co.kr/news/articleView.html?idxno=1732212", "https://news.jkn.co.kr/post/1106035"], "상태": "확인됨", "비고": "언론 기사 2건, FnGuide 원자료 아님. 집계일 11-18은 단일 추정" },
+    "3분기실적대비": "+20.4% (직접 계산)",
+    "매출컨센서스": { "값": null, "상태": "미확인" },
+    "회사가이던스": "수치 없음. 정성적으로 DS 수요 강세, DX 수익성 개선 방침 (비즈워치 단일 출처)"
+  },
+  "관문판단": { "핵심수치불일치": false, "결과": "통과" }
+}
