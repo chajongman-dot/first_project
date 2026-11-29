@@ -7,7 +7,7 @@ Claude 4주 학습용 저장소. 학습 기록은 `claude-학습플랜.md`에 �
 - `.claude/skills/earnings-brief/`, `.claude/agents/`: 분기 실적 브리핑 스킬과 에이전트 6개 (1주차 과제 3)
 - `earnings/{회사}/`: 실적 브리핑 결과와 검증된 이력(캐시)
 - `pharmacy-finder/`: 약국 찾기 웹 앱 (React + Vite, 자세한 요구사항은 `PRD.md`)
-- 2주차 과제: 일반인에게 공개하는 자기소개·포트폴리오 웹 페이지 (위치는 만들 때 정해서 여기에 적는다)
+- `portfolio/`: 2주차 과제, 일반인에게 공개하는 자기소개·포트폴리오 웹 페이지 (React + Vite, 글은 `src/content.ts`에서만 고친다)
 
 ## 말투와 응답
 - 한국어로 답한다. 존댓말, 짧고 직접적으로.
