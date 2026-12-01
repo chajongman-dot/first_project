@@ -11,5 +11,20 @@
       "Bash(git log:*)",
       "Bash(git show:*)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/portfolio-lint.sh\"",
+            "timeout": 60,
+            "statusMessage": "portfolio 린트 확인 중..."
+          }
+        ]
+      }
+    ]
   }
 }
